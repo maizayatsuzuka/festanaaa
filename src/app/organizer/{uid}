@@ -1,0 +1,6 @@
+{
+  displayName: "...",
+  email: "...",
+  createdAt: serverTimestamp(),
+  status: "pending" | "approved" | "blocked"
+}

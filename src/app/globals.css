@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "tailwindcss";
+
+/* Base */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Opcional: melhora tipografia/antialias */
+* {
+  box-sizing: border-box;
+}
+
+
+
+:root {
+  --bg: #0b0b10;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-2: rgba(255, 255, 255, 0.10);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.65);
+  --stroke: rgba(255, 255, 255, 0.14);
+
+  --pink: #ff3ea5;
+  --yellow: #ffd400;
+  --cyan: #1ee3ff;
+  --lime: #63ff6a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: radial-gradient(1200px 900px at 10% 0%, rgba(255, 62, 165, 0.25), transparent 60%),
+              radial-gradient(1100px 800px at 80% 10%, rgba(30, 227, 255, 0.18), transparent 55%),
+              radial-gradient(1000px 900px at 50% 100%, rgba(255, 212, 0, 0.12), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 60px;
+}
+
+.hero {
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: grid;
+  gap: 6px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.brand p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.topActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pill {
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,0.04);
+  padding: 10px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rf-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.rf-card {
+  grid-column: span 12;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  transform: translateY(0);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.22);
+  box-shadow: 0 24px 56px rgba(0,0,0,0.45);
+}
+
+.cardInner {
+  padding: 18px 18px 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.cover {
+  height: 150px;
+  background:
+    radial-gradient(700px 180px at 20% 40%, rgba(255, 62, 165, 0.55), transparent 60%),
+    radial-gradient(700px 180px at 80% 30%, rgba(30, 227, 255, 0.45), transparent 60%),
+    radial-gradient(700px 180px at 50% 120%, rgba(255, 212, 0, 0.38), transparent 60%),
+    rgba(255,255,255,0.06);
+  border-bottom: 1px solid var(--stroke);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(0,0,0,0.25);
+  color: rgba(255,255,255,0.84);
+  font-size: 13px;
+}
+
+.title {
+  font-size: 22px;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.rowBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.badgePrice {
+  color: rgba(255,255,255,0.88);
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,0.04);
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .rf-card { grid-column: span 6; }
+}
+
+/* Radar Festana — força cards a ocuparem a célula do grid */
+.radar-grid {
+  width: 100%;
+}
+
+.radar-grid > * {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.radar-grid .event-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  display: block !important;
+}
+
+/* Esconde scrollbar sem quebrar scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;   /* IE e Edge */
+  scrollbar-width: none;      /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari */
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
